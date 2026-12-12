@@ -1,0 +1,113 @@
+<% var projects = site.data.portfolio || [] %>
+<% var categories = [] %>
+<% projects.forEach(function(project) { %>
+  <% [project.category].concat(project.additional_categories || []).forEach(function(projectCategory) { %>
+    <% if (!categories.some(function(category) { return category.slug === projectCategory.slug })) { %>
+      <% categories.push(projectCategory) %>
+    <% } %>
+  <% }) %>
+<% }) %>
+
+<section id="about" class="portfolio-intro" aria-labelledby="portfolio-intro-title">
+  <p class="portfolio-eyebrow">Hello / 你好</p>
+  <h2 id="portfolio-intro-title">I'm Liu, known as @Arieslx on the web.</h2>
+  <p class="portfolio-intro-zh" lang="zh-CN">我是小刘，在网络上使用 @Arieslx，是一名独立开发者。</p>
+  <p class="portfolio-intro-en">I'm an independent developer building thoughtful digital experiences.</p>
+  <% if (theme.social_links) { %>
+    <div class="portfolio-social" aria-label="Social links">
+      <% for (var link in theme.social_links) { %>
+        <% if (link === 'mail') { %>
+          <a class="icon" target="_blank" rel="noopener noreferrer" href="<%- theme.social_links[link] %>" aria-label="Email">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+          </a>
+        <% } else { %>
+          <a class="icon" target="_blank" rel="noopener noreferrer" href="<%- url_for(theme.social_links[link]) %>" aria-label="<%= link %>">
+            <i class="fab fa-<%= link %>" aria-hidden="true"></i>
+          </a>
+        <% } %>
+      <% } %>
+      <a class="icon" href="https://www.xiaohongshu.com/user/profile/5eca3bd6000000000100122e" target="_blank" rel="noopener noreferrer" aria-label="小红书">
+        <svg width="22" height="18" viewBox="0 0 36 26" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="18" y="17" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="currentColor">小红书</text>
+        </svg>
+      </a>
+      <details class="portfolio-wechat">
+        <summary aria-label="微信公众号 / WeChat" title="微信公众号 / WeChat"><i class="fab fa-weixin" aria-hidden="true"></i></summary>
+        <div class="portfolio-wechat-preview">
+          <img src="<%- url_for('/images/portfolio/arieslx-wechat.jpg') %>" alt="Arieslx 微信公众号二维码" width="1074" height="1431" loading="lazy">
+        </div>
+      </details>
+    </div>
+  <% } %>
+</section>
+
+<section id="projects" class="portfolio" aria-labelledby="portfolio-title">
+  <div class="portfolio-heading">
+    <div>
+      <p class="portfolio-eyebrow">Selected Work</p>
+      <h2 id="portfolio-title">作品 / Projects</h2>
+    </div>
+    <p><%= projects.length %> project<%= projects.length === 1 ? '' : 's' %></p>
+  </div>
+
+  <div class="portfolio-filters" role="group" aria-label="作品分类 / Project categories">
+    <button class="portfolio-filter is-active" type="button" data-filter="all" aria-pressed="true">全部 / All</button>
+    <% categories.forEach(function(category) { %>
+      <button class="portfolio-filter" type="button" data-filter="<%= category.slug %>" aria-pressed="false"><%= category.zh %> / <%= category.en %></button>
+    <% }) %>
+  </div>
+
+  <div class="portfolio-grid" aria-live="polite">
+    <% projects.forEach(function(project) { %>
+      <% var projectCategories = [project.category].concat(project.additional_categories || []) %>
+      <article class="portfolio-card" data-category="<%= projectCategories.map(function(category) { return category.slug }).join(' ') %>">
+        <% if (project.url) { %>
+          <a class="portfolio-card-link" href="<%= project.url %>" target="_blank" rel="noopener noreferrer">
+        <% } %>
+          <% if (project.cover) { %>
+            <div class="portfolio-thumbnail">
+              <img class="portfolio-cover" src="<%- url_for(project.cover) %>" loading="lazy" alt="">
+            </div>
+          <% } else { %>
+            <div class="portfolio-thumbnail portfolio-thumbnail--<%= project.id %>" aria-hidden="true"><%= project.thumbnail %></div>
+          <% } %>
+          <div class="portfolio-card-body">
+            <div class="portfolio-card-meta">
+              <span><%= projectCategories.map(function(category) { return category.zh + ' / ' + category.en }).join(' · ') %></span>
+              <% if (project.date) { %><time datetime="<%= project.date %>"><%= project.date %></time><% } %>
+            </div>
+            <h3><%= project.title.zh %></h3>
+            <% if (project.title.en !== project.title.zh) { %>
+              <p class="portfolio-card-title-en"><%= project.title.en %></p>
+            <% } %>
+            <% if (project.description) { %>
+            <p><%= project.description.zh %></p>
+            <p class="portfolio-card-description-en"><%= project.description.en %></p>
+            <% } %>
+            <% if (project.tags && project.tags.length) { %>
+            <ul class="portfolio-tags" aria-label="Tags">
+              <% project.tags.forEach(function(tag) { %>
+                <li><%= tag %></li>
+              <% }) %>
+            </ul>
+            <% } %>
+            <% if (project.url && project.platform) { %>
+            <span class="portfolio-platform"><%= project.platform %> <span aria-hidden="true">↗</span></span>
+            <% } %>
+          </div>
+        <% if (project.url) { %></a><% } %>
+        <% if (project.demo) { %>
+          <div class="portfolio-demo">
+            <a class="portfolio-platform" href="<%= project.demo %>" target="_blank" rel="noopener noreferrer">线上体验 / Live demo <span aria-hidden="true">↗</span></a>
+          </div>
+        <% } %>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section id="writing" class="portfolio-writing">
+  <p class="portfolio-eyebrow">Writing</p>
+  <a class="portfolio-articles-link" href="<%- url_for('archives') %>">文章 / Articles <span aria-hidden="true">→</span></a>
+</section>

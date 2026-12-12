@@ -1,5 +1,7 @@
 ---
 title: About Arieslx
+layout: portfolio
+portfolio: true
 date: 2022-10-30 17:59:47
 ---
 
