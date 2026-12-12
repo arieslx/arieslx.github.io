@@ -1273,6 +1273,12 @@ body {
   color: #2bbc8a;
   font-size: 0.8rem;
 }
+.portfolio-demo {
+  padding: 0 1.25rem 1.25rem;
+}
+.content .portfolio-demo a {
+  color: #2bbc8a;
+}
 .portfolio-writing {
   margin-bottom: 4rem;
   padding-top: 1.5rem;

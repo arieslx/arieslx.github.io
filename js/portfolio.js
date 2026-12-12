@@ -4,6 +4,15 @@
   var filters = document.querySelectorAll(".portfolio-filter");
   var cards = document.querySelectorAll(".portfolio-card");
   var grid = document.querySelector(".portfolio-grid");
+  var wechat = document.querySelector(".portfolio-wechat");
+
+  if (wechat) {
+    document.addEventListener("click", function(event) {
+      if (wechat.open && !wechat.contains(event.target)) {
+        wechat.open = false;
+      }
+    });
+  }
 
   if (!filters.length || !cards.length) return;
 
@@ -38,7 +47,8 @@
       });
 
       cards.forEach(function(card) {
-        var isVisible = selectedCategory === "all" || card.getAttribute("data-category") === selectedCategory;
+        var categories = card.getAttribute("data-category").split(" ");
+        var isVisible = selectedCategory === "all" || categories.includes(selectedCategory);
         card.hidden = !isVisible;
       });
       if (updateSpans) updateSpans();
