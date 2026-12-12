@@ -38,7 +38,7 @@
     <!-- title -->
     <title><%= page_title() %></title>
     <!-- styles -->
-    <%- css('css/style') %>
+    <%- css(is_home() ? 'css/style.css?v=portfolio-links-2' : 'css/style') %>
     <!-- persian styles -->
     <% if (theme.direction) { %>
       <%- css('css/rtl') %>

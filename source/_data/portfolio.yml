@@ -15,5 +15,50 @@
     - Open Source
   platform: GitHub
   url: https://github.com/arieslx/luna-body-tracker
+  demo: https://luna.arieslx.online/
   cover: /images/portfolio/luna-body-tracker.png
   date: "2026-06-15"
+
+- id: roborun
+  title:
+    zh: RoboRun
+    en: RoboRun
+  category: { slug: development, zh: 开发, en: Development }
+  cover: /images/portfolio/roborun.jpg
+  platform: 官网 / Official site
+  url: https://runtime.arieslx.online/
+
+- id: ari-portfolio
+  title:
+    zh: Ari × 作品集
+    en: Ari’s Portfolio
+  category: { slug: development, zh: 开发, en: Development }
+  cover: /images/portfolio/ari-portfolio.jpg
+  platform: 线上体验 / Live demo
+  url: https://porfolio.arieslx.online/
+
+- id: ari-reading-universe
+  title:
+    zh: Ari × 阅读宇宙观测部
+    en: Ari’s Reading Universe Observatory
+  description:
+    zh: 一个可以漫游的私人阅读世界
+    en: A private reading world to explore
+  category: { slug: reading, zh: 阅读, en: Reading }
+  additional_categories:
+    - { slug: development, zh: 开发, en: Development }
+  cover: /images/portfolio/ari-reading.jpg
+  platform: 线上体验 / Live demo
+  url: https://book.arieslx.online/library/
+
+- id: three-body-short
+  title:
+    zh: 【执剑人】程心为什么会按下按钮？
+    en: "The Swordholder: Why Would Cheng Xin Press the Button?"
+  description:
+    zh: B站AI创作大赛 · 三体赛道
+    en: Bilibili AI Creation Contest · Three-Body track
+  category: { slug: film, zh: 影像, en: Film }
+  cover: /images/portfolio/three-body-short.jpg
+  platform: Bilibili
+  url: https://www.bilibili.com/video/BV1MPPYzeEXh/
