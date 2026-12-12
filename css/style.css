@@ -1133,21 +1133,17 @@ body {
   outline-offset: 2px;
 }
 .portfolio-grid {
-  column-count: 2;
-  column-gap: 1.25rem;
-}
-.portfolio-grid.is-single {
-  column-count: 1;
-  max-width: 36rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
 }
 .portfolio-card {
   display: inline-block;
   overflow: hidden;
-  margin: 0 0 1.25rem;
   width: 100%;
   border: 1px dotted #666;
   border-radius: 4px;
-  break-inside: avoid;
   background: #212326;
 }
 .portfolio-card[hidden] {
@@ -1163,11 +1159,36 @@ body {
 .content .portfolio-card-link:hover {
   background: none;
 }
+.portfolio-thumbnail {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/3;
+  padding: 0.75rem;
+  background: #25282b;
+  color: #eee;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-bottom: 1px dotted #666;
+}
+.portfolio-thumbnail--roborun {
+  background: repeating-linear-gradient(135deg, #193832 0 16px, #213f38 16px 32px);
+}
+.portfolio-thumbnail--ari-portfolio {
+  background: linear-gradient(145deg, #4b314a, #282132);
+}
+.portfolio-thumbnail--ari-reading-universe {
+  background: radial-gradient(ellipse at bottom, #344d77, #1b2034 75%);
+}
+.portfolio-thumbnail--three-body-short {
+  background: radial-gradient(circle at 22% 25%, #a84d39 0 4%, transparent 5%), radial-gradient(circle at 78% 30%, #d4a15d 0 6%, transparent 7%), radial-gradient(circle at 70% 76%, #aa7050 0 3%, transparent 4%), #2f2226;
+}
 .portfolio-cover {
   display: block;
   width: 100%;
-  height: auto;
-  border-bottom: 1px dotted #666;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
 }
 .portfolio-card-body {
   padding: 1.25rem;
@@ -1225,9 +1246,14 @@ body {
   color: #eee;
   font-size: 1.2rem;
 }
-@media (max-width: 680px) {
+@media (max-width: 720px) {
   .portfolio-grid {
-    column-count: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .portfolio-intro {
     margin-bottom: 3rem;
