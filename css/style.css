@@ -1085,6 +1085,37 @@ body {
 .portfolio-social a {
   font-size: 1.1rem;
 }
+.portfolio-social svg {
+  vertical-align: middle;
+}
+.portfolio-wechat {
+  position: relative;
+}
+.portfolio-wechat summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.1rem;
+}
+.portfolio-wechat summary::-webkit-details-marker {
+  display: none;
+}
+.portfolio-wechat summary:hover {
+  color: #d480aa;
+}
+.portfolio-wechat-preview {
+  position: absolute;
+  z-index: 2;
+  left: -5rem;
+  width: 12rem;
+  padding: 0.5rem;
+  background: #212326;
+  border: 1px solid #666;
+}
+.portfolio-wechat-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .portfolio {
   margin-bottom: 4rem;
 }
@@ -1138,6 +1169,11 @@ body {
   align-items: start;
   gap: 1.25rem;
 }
+.portfolio-grid.is-masonry {
+  grid-auto-rows: 1px;
+  grid-auto-flow: dense;
+  row-gap: 0;
+}
 .portfolio-card {
   display: inline-block;
   overflow: hidden;
@@ -1161,9 +1197,11 @@ body {
 }
 .portfolio-thumbnail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   aspect-ratio: 4/3;
-  padding: 0.75rem;
+  overflow: hidden;
   background: #25282b;
   color: #eee;
   text-align: center;
@@ -1188,7 +1226,7 @@ body {
   width: 100%;
   height: 100%;
   min-height: 0;
-  object-fit: contain;
+  object-fit: cover;
 }
 .portfolio-card-body {
   padding: 1.25rem;
